@@ -119,19 +119,22 @@ function showSummaries(characters) {
   }, 0);
   addSummary("Episodes, all added up", totalEpisodes);
   addSummary("Average episodes", Math.round(totalEpisodes / episodeCounts.length));
+
+  const alive = characters.filter(function (character) {
+    return character.status === "Alive";
+  });
+  
+  const aliveNames = alive.map(function (character) {
+    return character.name;
+  });
+  console.log("Alive names:", aliveNames);
 }
+
 
 
 // ---------- Extra (if you finish early) ----------
 // 1. A Toggle status button on every card. In showCards (at the bottom), just before column.appendChild(card);
-//      const toggle = document.createElement("button");
-//      toggle.textContent = "Toggle status";
-//      toggle.className = "btn btn-danger btn-sm mt-2";
-//      toggle.addEventListener("click", function (event) {
-//        event.stopPropagation();   // stops this click from ALSO flipping the card
-//        card.classList.toggle("dead");
-//      });
-//      front.appendChild(toggle);
+     
 //    classList.toggle adds the class if it's not there, and takes it away if it is.
 //    Check: click it on Rick. His card goes gray, and does NOT flip. Click again: back to normal.
 // 2. Who's alive? filter the "Alive" characters, then map those to their names,
@@ -253,6 +256,15 @@ function showCards(characters) {
       card.classList.add("dead");
     }
 
+    const toggle = document.createElement("button");
+     toggle.textContent = "Toggle status";
+     toggle.className = "btn btn-danger btn-sm mt-2";
+     toggle.addEventListener("click", function (event) {
+       event.stopPropagation();   // stops this click from ALSO flipping the card
+       card.classList.toggle("dead");
+     });
+     front.appendChild(toggle);
+     
     column.appendChild(card);
     characterList.appendChild(column);
   });
