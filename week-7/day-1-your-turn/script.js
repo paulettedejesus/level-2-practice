@@ -39,8 +39,8 @@ async function search() {
     const items = data.docs;
     results.textContent = "";
 
-    items.forEach(function (books) {
-        const name = books.title;
+    items.forEach(function (item) {
+        const name = item.title;
 
         const row = document.createElement("li");
         row.className = "list-group-item d-flex justify-content-between align-items-center";
@@ -48,7 +48,7 @@ async function search() {
 
         const addButton = document.createElement("button");
         addButton.className = "btn btn-outline-primary btn-sm ms-4";
-        addButton.textContent = "* Add";
+        addButton.textContent = "★ Add";
         addButton.addEventListener("click", function () {
             addToList(name);
         })
