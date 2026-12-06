@@ -36,7 +36,17 @@ function makeCard(item) {
     const name = item.title;
 
         const card = document.createElement("div");
-        card.className = "list-group-item d-flex justify-content-between align-items-center";
+        card.className = "bg-white rounded-x1 shadow p-4";
+
+    if (item.cover_i) {
+        const picture = document.createElement("img");
+        picture.src = `https://covers.openlibrary.org/b/id/${item.cover_i}-M.jpg`;
+        picture.alt = name;
+        picture.className = "h-64 mx-auto rounded-lg mb-3";
+        card.appendChild(picture);
+  }
+
+
        
         const title = document.createElement("h2");
         title.className = "text-lg font-semibold";
@@ -45,7 +55,7 @@ function makeCard(item) {
 
         const addButton = document.createElement("button");
         addButton.className = "mt-3 text sm border rounded-full px-3 py-1 hover:bg-amber-100";
-        addButton.textContent = "* Add";
+        addButton.textContent = "★ Add";
         addButton.addEventListener("click", function () {
             addToList(name);
         })
